@@ -4,3 +4,4 @@ venv
 .coverage
 htmlcov
 .env
+docs/_build
