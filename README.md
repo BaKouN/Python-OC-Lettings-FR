@@ -37,6 +37,7 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
 - `pip install --requirement requirements.txt`
+- `cp .env.example .env`, puis renseigner `SECRET_KEY` dans `.env` (la commande pour en générer une est dans le fichier). Sans `SECRET_KEY`, le site refuse de démarrer ; sans `DEBUG=True`, il tourne en mode production.
 - `python manage.py runserver`
 - Aller sur `http://localhost:8000` dans un navigateur.
 - Confirmer que le site fonctionne et qu'il est possible de naviguer (vous devriez voir plusieurs profils et locations).
