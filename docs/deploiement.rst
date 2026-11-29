@@ -31,7 +31,8 @@ Secrets GitHub (*Settings > Secrets and variables > Actions*) :
 
 Variables du service Render : ``SECRET_KEY``, ``ALLOWED_HOSTS``,
 ``CSRF_TRUSTED_ORIGINS``, ``ADMIN_PASSWORD``, ``SENTRY_DSN``. ``DEBUG`` reste
-absent.
+absent. Le rôle de chacune, et ce qui se passe si elle manque, est détaillé
+dans :doc:`installation`. En cas d'échec : :doc:`depannage`.
 
 Mettre en place
 ---------------

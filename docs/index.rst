@@ -16,3 +16,4 @@ et profils des utilisateurs, en Django.
    interfaces
    utilisation
    deploiement
+   depannage
