@@ -30,4 +30,4 @@ RUN chown app:app /app
 USER app
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn oc_lettings_site.wsgi --bind 0.0.0.0:${PORT} --workers 2 --access-logfile -"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py set_admin_password && exec gunicorn oc_lettings_site.wsgi --bind 0.0.0.0:${PORT} --workers 2 --access-logfile -"]
