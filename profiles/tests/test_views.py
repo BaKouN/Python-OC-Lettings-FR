@@ -23,8 +23,9 @@ def test_profile_shows_user_details(client, profile):
         assertContains(response, text)
 
 
-def test_unknown_profile_returns_404(client, db):
-    """A username that matches no profile gives a 404, not a server error."""
+def test_unknown_profile_returns_404(client, db, caplog):
+    """A username that matches no profile gives a logged 404, not a server error."""
     response = client.get(reverse('profiles:profile', kwargs={'username': 'nobody'}))
 
     assert response.status_code == 404
+    assert 'Profile not found: username=nobody' in caplog.text

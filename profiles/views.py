@@ -1,8 +1,13 @@
 """Views of the profiles app: list of profiles and profile detail."""
 
-from django.shortcuts import get_object_or_404, render
+import logging
+
+from django.http import Http404
+from django.shortcuts import render
 
 from .models import Profile
+
+logger = logging.getLogger(__name__)
 
 
 # Sed placerat quam in pulvinar commodo. Nullam laoreet consectetur ex, sed consequat libero
@@ -39,6 +44,10 @@ def profile(request, username):
     Raises:
         Http404: No profile belongs to this username.
     """
-    profile = get_object_or_404(Profile, user__username=username)
+    try:
+        profile = Profile.objects.get(user__username=username)
+    except Profile.DoesNotExist:
+        logger.warning('Profile not found: username=%s', username)
+        raise Http404('Profile not found')
     context = {'profile': profile}
     return render(request, 'profiles/profile.html', context)

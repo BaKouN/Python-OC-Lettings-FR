@@ -25,8 +25,9 @@ def test_letting_shows_title_and_address(client, letting):
     assertContains(response, 'Brunswick, GA 31525')
 
 
-def test_unknown_letting_returns_404(client, db):
-    """An id that matches no letting gives a 404, not a server error."""
+def test_unknown_letting_returns_404(client, db, caplog):
+    """An id that matches no letting gives a logged 404, not a server error."""
     response = client.get(reverse('lettings:letting', kwargs={'letting_id': 999}))
 
     assert response.status_code == 404
+    assert 'Letting not found: letting_id=999' in caplog.text
