@@ -41,7 +41,7 @@ Page « Server Error (500) » et ``Missing staticfiles manifest entry`` dans le 
    **Correction** : utiliser un nom de la liste, ou l'y ajouter.
 
 ``ValueError: Unable to configure root logger``
-   **Cause** : ``LOG_LEVEL`` inconnu ou en minuscules (``info``).
+   **Cause** : ``LOG_LEVEL`` inconnu (``verbose``, faute de frappe).
 
    **Correction** : ``LOG_LEVEL=INFO``.
 
