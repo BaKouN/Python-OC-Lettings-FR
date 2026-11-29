@@ -2,10 +2,14 @@
 
 import os
 import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 
 def main():
-    """Point Django at the project settings and run the given management command."""
+    """Load the local .env file, then run the given management command."""
+    load_dotenv(Path(__file__).resolve().parent / '.env')
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'oc_lettings_site.settings')
     try:
         from django.core.management import execute_from_command_line

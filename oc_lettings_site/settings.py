@@ -4,6 +4,9 @@ import os
 
 from pathlib import Path
 
+import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
+
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -117,3 +120,14 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static",]
+
+
+# Error monitoring. Without SENTRY_DSN (tests, CI), the SDK stays disabled.
+sentry_sdk.init(
+    dsn=os.environ.get('SENTRY_DSN'),
+    environment='development' if DEBUG else 'production',
+    traces_sample_rate=1.0 if DEBUG else 0.1,
+    integrations=[LoggingIntegration()],
+    data_collection={'user_info': False},
+    _experiments={'agent_setup_complete': True},
+)
