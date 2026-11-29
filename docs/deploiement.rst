@@ -22,6 +22,51 @@ image, pas depuis le dépôt git.
 - Image : https://hub.docker.com/r/bakoon/oc-lettings
 - Pipeline : https://github.com/BaKouN/Python-OC-Lettings-FR/actions
 
+Services externes
+-----------------
+
+GitHub
+   Code source et pipeline (GitHub Actions).
+
+   - **Secrets** : ``DOCKERHUB_USERNAME``, ``DOCKERHUB_TOKEN``,
+     ``RENDER_DEPLOY_HOOK_URL`` (*Settings > Secrets and variables >
+     Actions*).
+   - **En cas de fuite** : remplacer le secret à sa source, puis ici.
+
+Docker Hub
+   Registre des images de production, ``bakoon/oc-lettings``.
+
+   - **Secret** : ``DOCKERHUB_TOKEN``, jeton *Read & Write* sans droit de
+     suppression.
+   - **En cas de fuite** : révoquer le jeton, en créer un autre, le reporter
+     dans GitHub.
+
+Render
+   Hébergement du site.
+
+   - **Variables** : ``SECRET_KEY``, ``ADMIN_PASSWORD``, ``ALLOWED_HOSTS``,
+     ``CSRF_TRUSTED_ORIGINS``, ``SENTRY_DSN``. **Secret** : le *deploy hook*.
+   - **En cas de fuite** : *Regenerate hook* et le reporter dans GitHub ; pour
+     une variable, la changer puis *Manual Deploy*.
+
+Sentry
+   Erreurs et journaux.
+
+   - **Variable** : ``SENTRY_DSN``.
+   - **En cas de fuite** : désactiver la clé (*Client Keys*), en créer une
+     autre, la reporter dans Render.
+
+Read the Docs
+   Publication de cette documentation.
+
+   - **Aucun secret** : reconstruite à chaque push grâce à l'application
+     GitHub de Read the Docs.
+
+Cette documentation dit quels services existent et quelles variables ils
+utilisent. Les accès, les liens des tableaux de bord et les valeurs des
+secrets sont dans le coffre 1Password du projet : demander l'accès à
+l'administrateur.
+
 Configuration requise
 ---------------------
 
