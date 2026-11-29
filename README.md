@@ -123,6 +123,10 @@ Render ne redéploie jamais de lui-même : le service est créé depuis une imag
 - Image : https://hub.docker.com/r/bakoon/oc-lettings
 - Pipeline : https://github.com/BaKouN/Python-OC-Lettings-FR/actions
 
+### Services externes et accès
+
+GitHub, Docker Hub, Render, Sentry et Read the Docs : rôle de chacun et variables utilisées dans la [documentation](https://oc-lettings-bakoon.readthedocs.io/fr/latest/deploiement.html#services-externes). Pour les accès aux comptes et les valeurs des secrets, demander l'accès au coffre 1Password du projet à l'administrateur.
+
 ### Configuration requise
 
 Secrets du dépôt GitHub (*Settings > Secrets and variables > Actions*) :
