@@ -76,3 +76,28 @@ Utilisation de PowerShell, comme ci-dessus sauf :
 
 - Pour activer l'environnement virtuel, `.\venv\Scripts\Activate.ps1` 
 - Remplacer `which <my-command>` par `(Get-Command <my-command>).Path`
+
+## Surveillance (Sentry) et journalisation
+
+Les erreurs non gérées remontent dans Sentry comme *issues*, et les journaux de niveau `INFO` et plus comme *logs*. Sans DSN, Sentry reste désactivé : les tests et la CI n'envoient rien.
+
+### Configuration
+
+1. Créer un projet Django sur [sentry.io](https://sentry.io) et copier son DSN (*Settings > Projects > <projet> > Client Keys*).
+2. En local : `cp .env.example .env`, puis renseigner `SENTRY_DSN` dans `.env` (fichier ignoré par git). `manage.py`, `wsgi.py` et `asgi.py` le chargent au démarrage.
+3. En production : définir `SENTRY_DSN` comme variable d'environnement chez l'hébergeur.
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `SENTRY_DSN` | Projet Sentry qui reçoit les erreurs et les journaux | vide (Sentry désactivé) |
+| `LOG_LEVEL` | Niveau minimal des journaux (console et Sentry) | `INFO` |
+
+### Ce qui est journalisé
+
+- `ERROR` : toute exception non gérée (page 500), capturée automatiquement par l'intégration Django.
+- `WARNING` : une location ou un profil demandé qui n'existe pas (page 404), avec l'identifiant demandé.
+- Les pages servies normalement ne sont pas journalisées.
+
+### Vérifier
+
+`python manage.py runserver`, puis ouvrir `http://localhost:8000/lettings/999/` : le journal `Letting not found: letting_id=999` apparaît dans la console et dans *Explore > Logs* sur Sentry.
