@@ -1,3 +1,5 @@
+"""WSGI entry point, used by production servers such as Gunicorn."""
+
 import os
 
 from django.core.wsgi import get_wsgi_application

@@ -1,3 +1,5 @@
+"""URL routes of the profiles app, namespaced as "profiles"."""
+
 from django.urls import path
 
 from . import views

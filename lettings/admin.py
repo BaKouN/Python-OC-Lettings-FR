@@ -1,3 +1,5 @@
+"""Register the lettings models in the Django admin."""
+
 from django.contrib import admin
 
 from .models import Address, Letting

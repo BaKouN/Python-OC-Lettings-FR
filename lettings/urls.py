@@ -1,3 +1,5 @@
+"""URL routes of the lettings app, namespaced as "lettings"."""
+
 from django.urls import path
 
 from . import views

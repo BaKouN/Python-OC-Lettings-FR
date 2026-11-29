@@ -1,8 +1,11 @@
+"""Command-line entry point for Django administrative tasks."""
+
 import os
 import sys
 
 
 def main():
+    """Point Django at the project settings and run the given management command."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'oc_lettings_site.settings')
     try:
         from django.core.management import execute_from_command_line
