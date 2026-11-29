@@ -2,6 +2,8 @@
 
 Site web d'Orange County Lettings
 
+Documentation technique (installation, variables d'environnement, problèmes fréquents, déploiement) : https://oc-lettings-bakoon.readthedocs.io/fr/latest/
+
 ## Développement local
 
 ### Prérequis
@@ -137,7 +139,7 @@ Variables d'environnement du service Render :
 |---|---|
 | `SECRET_KEY` | Clé secrète Django, propre à la production |
 | `ALLOWED_HOSTS` | Nom de domaine du service, par exemple `oc-lettings-bakoon.onrender.com` |
-| `CSRF_TRUSTED_ORIGINS` | Même domaine avec `https://`, nécessaire pour l'admin |
+| `CSRF_TRUSTED_ORIGINS` | Même domaine avec `https://`. Filet de sécurité pour l'admin : Render transmet `X-Forwarded-Proto`, mais un autre domaine ou un autre proxy en aurait besoin |
 | `ADMIN_PASSWORD` | Mot de passe appliqué au compte `admin` au démarrage ; sans lui, la connexion admin est désactivée |
 | `SENTRY_DSN` | Projet Sentry (optionnel) |
 
