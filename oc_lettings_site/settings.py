@@ -162,7 +162,7 @@ LOGGING = {
     },
     'root': {
         'handlers': ['console'],
-        'level': os.environ.get('LOG_LEVEL', 'INFO'),
+        'level': os.environ.get('LOG_LEVEL', 'INFO').upper(),
     },
 }
 

@@ -127,10 +127,10 @@ Référence des variables
 
 ``LOG_LEVEL`` (optionnelle, ``INFO`` par défaut)
    Niveau minimal des journaux : ``DEBUG``, ``INFO``, ``WARNING``, ``ERROR``
-   ou ``CRITICAL``, **en majuscules**.
+   ou ``CRITICAL`` (majuscules ou minuscules).
 
-   - **Valeur inconnue ou en minuscules** : le site ne démarre pas,
-     ``ValueError: Unable to configure root logger``.
+   - **Valeur inconnue** (``verbose``, faute de frappe) : le site ne démarre
+     pas, ``ValueError: Unable to configure root logger``.
 
 ``ADMIN_PASSWORD`` (image Docker seulement)
    Mot de passe appliqué au compte ``admin`` à chaque démarrage du
