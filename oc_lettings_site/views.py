@@ -1,5 +1,8 @@
 from django.shortcuts import render
-from .models import Letting, Profile
+
+from lettings.models import Letting
+
+from .models import Profile
 
 
 
