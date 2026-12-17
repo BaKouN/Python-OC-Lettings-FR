@@ -12,7 +12,7 @@ def test_home_page_links_to_both_sections(client):
 
     assert response.status_code == 200
     assertTemplateUsed(response, 'index.html')
-    assertContains(response, 'Welcome to Holiday Homes')
+    assertContains(response, 'Welcome to Orange County Lettings')
     assertContains(response, reverse('lettings:index'))
     assertContains(response, reverse('profiles:index'))
 
